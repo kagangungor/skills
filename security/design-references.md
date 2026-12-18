@@ -25,4 +25,4 @@ These findings come from what the skill is built to do. They were reviewed and a
 
 - **RP1** in `SKILL.md` (`npx shadcn`): `npx shadcn@latest add ...` is the install command that Aceternity UI and React Bits document themselves. Pinning a version here would break as their registries change. The skill only runs it after the user approves the component and its packages.
 
-**Publishing rule:** passes. A skill is published only if it is SAFE, or CAUTION with every finding accepted above.
+**Publishing rule:** passes. A skill is published only if it is SAFE, CAUTION with every finding accepted above, or DO_NOT_INSTALL with no executable scripts and every finding accepted above.

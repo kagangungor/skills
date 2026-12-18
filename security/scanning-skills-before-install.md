@@ -26,4 +26,4 @@ These findings come from what the skill is built to do. They were reviewed and a
 - **AS1** in `scripts/install_skill.py` (`~/.gemini/config`): The install script copies a scanned skill into `~/.gemini/config/skills/<name>` when the user picks `--agent antigravity`. It only creates that one folder (and `.backup/` next to it with `--replace`); it never reads other files there.
 - **LP3** in `SKILL.md` (`Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.`): The bundled script reads the scanned skill folder and writes a copy into the chosen skills directory; that file access is its whole job. No `allowed-tools` field is set because that field differs between agents and could block the install step in some of them.
 
-**Publishing rule:** passes. A skill is published only if it is SAFE, or CAUTION with every finding accepted above.
+**Publishing rule:** passes. A skill is published only if it is SAFE, CAUTION with every finding accepted above, or DO_NOT_INSTALL with no executable scripts and every finding accepted above.

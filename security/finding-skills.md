@@ -14,4 +14,4 @@
 
 No findings.
 
-**Publishing rule:** passes. A skill is published only if it is SAFE, or CAUTION with every finding accepted above.
+**Publishing rule:** passes. A skill is published only if it is SAFE, CAUTION with every finding accepted above, or DO_NOT_INSTALL with no executable scripts and every finding accepted above.

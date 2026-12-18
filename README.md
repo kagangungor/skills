@@ -47,6 +47,7 @@ Restart the agent after copying so it picks up the new skill.
 
 | Skill | What it does | Requires | Invoked by | Security scan |
 |-------|--------------|----------|------------|---------------|
+| [auditing-web-app-security](skills/auditing-web-app-security/SKILL.md) | Pre-launch security audit of a website, web app or API (secrets, access control, auth, CSRF, injection, headers, abuse limits, AI features): reports findings with evidence, fixes only what you approve, tests only local or staging. | Nothing; git and the package manager when present | agent | [DO_NOT_INSTALL](security/auditing-web-app-security.md) (read why) |
 | [building-accessible-ui](skills/building-accessible-ui/SKILL.md) | Minimum accessibility and layout rules for any UI: contrast, touch targets, mobile-first, icons, form labels, focus. | Nothing | agent | [SAFE](security/building-accessible-ui.md) |
 | [design-references](skills/design-references/SKILL.md) | A toolbox of UI reference sites (styles, design systems, section prompts, animated React components) to consult instead of producing a generic interface. | Web access; Node.js (optional) | agent | [SAFE](security/design-references.md) |
 | [finding-skills](skills/finding-skills/SKILL.md) | Searches skills.sh and GitHub for existing skills, checks and compares them, and hands the chosen one to `scanning-skills-before-install`. | Web access; [skills CLI](https://github.com/vercel-labs/skills) (optional) | agent | [SAFE](security/finding-skills.md) |
@@ -57,7 +58,9 @@ Restart the agent after copying so it picks up the new skill.
 
 **Invoked by** tells you how a skill starts: **you** (you type `/skill-name`) or **agent** (the agent picks it up on its own when the task matches the skill's description).
 
-**Security scan** links to the skill's [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) report. `CAUTION` means the scanner flagged something that the skill does on purpose; the report explains each finding. See [Security](#security).
+**Security scan** links to the skill's [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) report. `CAUTION` means the scanner flagged something that the skill does on purpose; the report explains each finding. `DO_NOT_INSTALL` on a skill here means a text-only skill (no scripts) whose findings are all reviewed and explained, usually because it describes attacks in order to find them; read the report and decide for yourself. See [Security](#security).
+
+Looking for the other skills I use, written by other people? See [Skills I Use](skills-i-use.md) for the full list and where each one comes from.
 
 ---
 
@@ -105,8 +108,8 @@ Skills run with your agent's permissions, so you should know what you install.
 
 **How skills here are checked**
 
-- Every skill is scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) before it is published. A skill is added only if it is rated `SAFE`, or `CAUTION` with every finding reviewed and explained. `DO_NOT_INSTALL` is never added.
-- A `CAUTION` finding is accepted only when it comes from what the skill is built to do, for example a skill whose job is to install other skills has to write to agent skill folders. The reason is written in [`security/accepted-findings.json`](security/accepted-findings.json) and shown in the skill's report. Wording is never changed just to get past the scanner. The scan script fails if a `CAUTION` skill has a finding without a reason.
+- Every skill is scanned with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) before it is published. A skill is added only if it is rated `SAFE`, or `CAUTION` with every finding reviewed and explained. A `DO_NOT_INSTALL` skill is added only if it has no executable scripts and every finding is reviewed and explained the same way; its report says so at the top and leaves the decision to you. A `DO_NOT_INSTALL` skill with scripts is never added.
+- A `CAUTION` finding is accepted only when it comes from what the skill is built to do, for example a skill whose job is to install other skills has to write to agent skill folders. The reason is written in [`security/accepted-findings.json`](security/accepted-findings.json) and shown in the skill's report. Wording is never changed just to get past the scanner. The scan script fails if a `CAUTION` or `DO_NOT_INSTALL` skill has a finding without a reason.
 - Each scan is saved as a report in [`security/`](security/): result, risk score, scanner version, date, and every finding, with the reason for any accepted one. The report also records a SHA-256 hash of the skill's files, so you can tell which version was scanned.
 - Scripts are kept to a minimum, and each one is explained in its skill's `SKILL.md`.
 

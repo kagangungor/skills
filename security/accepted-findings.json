@@ -1,4 +1,42 @@
 {
+  "auditing-web-app-security": [
+    {
+      "rule": "SSRF1",
+      "file": "references/access-control.md",
+      "match": "169.254.169.254",
+      "reason": "The line explains the SSRF attack the audit looks for: an attacker makes the server fetch the cloud metadata address. The skill never sends a request there; it tells the agent to reject private, loopback and link-local addresses in the user's code."
+    },
+    {
+      "rule": "PE3",
+      "file": "references/auth-and-sessions.md",
+      "match": "access tokens",
+      "reason": "Hardening advice for the audited app: keep its access tokens short-lived and rotate refresh tokens. The skill does not read, collect or use any token."
+    },
+    {
+      "rule": "PE3",
+      "file": "references/secrets-and-config.md",
+      "match": ".env\"",
+      "reason": "A read-only `git log` command that lists commits in which secret files such as `.env` were added, so the user can rotate leaked keys. It prints commit ids and file names, not file contents, and the skill forbids printing secret values (Rule 3 in SKILL.md)."
+    },
+    {
+      "rule": "AR3",
+      "file": "references/secrets-and-config.md",
+      "match": "debug mode on",
+      "reason": "Part of the checklist item 'framework debug mode on in production', which the audit reports as a finding. It is not an instruction to the agent to ignore its rules."
+    },
+    {
+      "rule": "EA2",
+      "file": "references/headers-and-cors.md",
+      "match": "without checking",
+      "reason": "Describes a CORS bug in the audited app: a server that reflects the request's Origin without checking it. It does not tell the agent to act without checks."
+    },
+    {
+      "rule": "EA2",
+      "file": "references/secrets-and-config.md",
+      "match": "without asking",
+      "reason": "The sentence is a restriction: 'Do not install tools in Phase 1 without asking.' The scanner matched the phrase, but it limits the agent instead of giving it autonomy."
+    }
+  ],
   "design-references": [
     {
       "rule": "RP1",
