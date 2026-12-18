@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+
+# Python / Node leftovers from skill scripts
+__pycache__/
+*.pyc
+node_modules/
+
+# Local working notes (not published)
+Proje_Notlari.md

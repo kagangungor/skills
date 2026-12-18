@@ -1,0 +1,30 @@
+{
+  "design-references": [
+    {
+      "rule": "RP1",
+      "file": "SKILL.md",
+      "match": "npx shadcn",
+      "reason": "`npx shadcn@latest add ...` is the install command that Aceternity UI and React Bits document themselves. Pinning a version here would break as their registries change. The skill only runs it after the user approves the component and its packages."
+    }
+  ],
+  "scanning-skills-before-install": [
+    {
+      "rule": "AS1",
+      "file": "SKILL.md",
+      "match": "~/.gemini/config",
+      "reason": "The skill installs other skills for Antigravity, whose skills folder is `~/.gemini/config/skills/`. The path is named so the user can see where the skill will write. Nothing else under `~/.gemini/` is read or written."
+    },
+    {
+      "rule": "AS1",
+      "file": "scripts/install_skill.py",
+      "match": "~/.gemini/config",
+      "reason": "The install script copies a scanned skill into `~/.gemini/config/skills/<name>` when the user picks `--agent antigravity`. It only creates that one folder (and `.backup/` next to it with `--replace`); it never reads other files there."
+    },
+    {
+      "rule": "LP3",
+      "file": "SKILL.md",
+      "match": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.",
+      "reason": "The bundled script reads the scanned skill folder and writes a copy into the chosen skills directory; that file access is its whole job. No `allowed-tools` field is set because that field differs between agents and could block the install step in some of them."
+    }
+  ]
+}
