@@ -132,6 +132,14 @@ Issues and suggestions are welcome. If a skill doesn't trigger when it should, o
 
 ---
 
+## Support
+
+These skills are free and open source. If they save you time, you can support my work:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/kagangungor)
+
+---
+
 ## License
 
 [MIT](LICENSE): use these skills in your own projects, teams, and tools.
