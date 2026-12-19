@@ -17,6 +17,7 @@ The agent skills I use day to day, and where each one comes from.
 | frontend-design | [anthropics/skills](https://github.com/anthropics/skills) |
 | graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) |
 | karpathy-guidelines | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) |
+| planning-video-production | [kagangungor/skills](https://github.com/kagangungor/skills) |
 | scanning-skills-before-install | [kagangungor/skills](https://github.com/kagangungor/skills) |
 | securing-supabase-tables | [kagangungor/skills](https://github.com/kagangungor/skills) |
 | slides | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |

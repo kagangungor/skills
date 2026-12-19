@@ -45,6 +45,20 @@
       "reason": "`npx shadcn@latest add ...` is the install command that Aceternity UI and React Bits document themselves. Pinning a version here would break as their registries change. The skill only runs it after the user approves the component and its packages."
     }
   ],
+  "planning-video-production": [
+    {
+      "rule": "RP1",
+      "file": "SKILL.md",
+      "match": "npx skills",
+      "reason": "The skill names `npx skills add` only to forbid running it directly: it tells the agent never to run a tool's README install command and to install through the scanning-skills-before-install skill, after the user approves. Nothing in the skill runs npx."
+    },
+    {
+      "rule": "RP1",
+      "file": "references/tools.md",
+      "match": "npx skills",
+      "reason": "The lines only say how a third-party tool is shipped (\"Distributed as: a skill package (`npx skills add`)\") and which Node version its installer needs. The top of the file says installation always goes through the scanning-skills-before-install skill with the user's approval. Nothing in the skill runs npx."
+    }
+  ],
   "scanning-skills-before-install": [
     {
       "rule": "AS1",

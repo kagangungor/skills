@@ -12,5 +12,6 @@ A clean scan is not a guarantee. Read a skill and run your own checks before you
 | [building-accessible-ui](building-accessible-ui.md) | SAFE | 0 | 0 | 0 | passes |
 | [design-references](design-references.md) | SAFE | 12 | 4 | 4 | passes |
 | [finding-skills](finding-skills.md) | SAFE | 0 | 0 | 0 | passes |
+| [planning-video-production](planning-video-production.md) | SAFE | 12 | 3 | 3 | passes |
 | [scanning-skills-before-install](scanning-skills-before-install.md) | CAUTION | 44 | 3 | 3 | passes |
 | [securing-supabase-tables](securing-supabase-tables.md) | SAFE | 0 | 0 | 0 | passes |
