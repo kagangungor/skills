@@ -4,7 +4,7 @@
 |---|---|
 | Result | **CAUTION** |
 | Risk score | 44 / 100 (MEDIUM) |
-| Scanner | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7, static analysis (`--no-llm`) |
+| Scanner | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.14.0, static analysis (`--no-llm`) |
 | Scanned on | 2026-12-22 |
 | Coverage | 2 / 2 files (100.0%) |
 | Executable scripts | yes |
