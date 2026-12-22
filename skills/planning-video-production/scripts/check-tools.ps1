@@ -1,11 +1,14 @@
 # Checks whether the video tools are installed. Installs nothing.
-# Usage: powershell -NoProfile -File check-tools.ps1 [-Project <folder>]
+# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File check-tools.ps1 [-Project <folder>]
 param([string]$Project = (Get-Location).Path)
 
 function Get-ToolVersion($command, $arg) {
     $c = Get-Command $command -ErrorAction SilentlyContinue
     if (-not $c) { return $null }
-    try { $v = (& $command $arg 2>&1 | Select-Object -First 1) -as [string] } catch { $v = '' }
+    try { $out = @(& $command $arg 2>&1) } catch { $out = @() }
+    # Without Python, Windows has a 'python' shortcut to the Store that only prints an error.
+    if ($LASTEXITCODE -ne 0) { return $null }
+    $v = if ($out.Count) { [string]$out[0] } else { '' }
     if (-not $v) { $v = 'installed' }
     return $v.Trim()
 }

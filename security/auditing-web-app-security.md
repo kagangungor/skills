@@ -5,10 +5,10 @@
 | Result | **DO_NOT_INSTALL** |
 | Risk score | 77 / 100 (HIGH) |
 | Scanner | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7, static analysis (`--no-llm`) |
-| Scanned on | 2026-12-18 |
+| Scanned on | 2026-12-22 |
 | Coverage | 9 / 9 files (100.0%) |
 | Executable scripts | no |
-| Content SHA-256 | `a01eeca99f62facf990b2e951c74a62417254ca70093343e5556dbe263783e7d` |
+| Content SHA-256 | `671ca8bc7236c55bcf803e5ef47d62e541e9ce13e2874b88a0f6932f6e7e4380` |
 
 > **Read this before you install.** The scanner rates this skill `DO_NOT_INSTALL`. It has no scripts, and every finding was reviewed: each one is explained below. The decision is yours: read the flagged lines and the reasons, and install only if you agree.
 

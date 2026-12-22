@@ -62,13 +62,23 @@ The approved style plan is the rule for this video; every later step follows it.
 ## 4. Check whether the tools are installed
 
 ```powershell
-powershell -NoProfile -File <skill-folder>/scripts/check-tools.ps1 -Project <project-folder>
+powershell -NoProfile -ExecutionPolicy Bypass -File <skill-folder>/scripts/check-tools.ps1 -Project <project-folder>
 ```
 
+`-ExecutionPolicy Bypass` applies to this one run only; without it, Windows' default setting blocks
+the script. On macOS or Linux, check each tool with `<tool> --version` instead.
+
 If a tool is missing, **do not install it yourself.** Tell the user which tool is missing,
-why it is needed and its source from `references/tools.md`. Installation happens with the
-user's approval, following the `scanning-skills-before-install` skill. Never run the
-`npx skills add` or `claude plugin install` commands from a tool's README directly.
+why it is needed and its source from `references/tools.md`. Every installation needs the user's
+approval, and how it is done depends on what the tool is:
+
+| Kind | Examples | How |
+|---|---|---|
+| Skill (a folder with `SKILL.md`) | open-3d-skills, Remotion's agent skills | The `scanning-skills-before-install` skill, into the project: `--dest <project>/.claude/skills` |
+| Program or package | ffmpeg, Blender, uv, Remotion, Manim, librosa | That skill does not cover these. Use the official site or package manager only, check the exact package name, and show the user the command before running it |
+| Plugin or MCP server | pixelfx, Lemo Opuscar, Blender MCP | It can also bring hooks, commands and servers, which a skill scan does not fully cover. Scan the skill folders inside it, read its hooks, scripts and MCP settings, tell the user what they do, and let the user install it |
+
+Never run the `npx skills add` or `claude plugin install` commands from a tool's README directly.
 
 ## 5. Tool map
 

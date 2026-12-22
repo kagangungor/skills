@@ -25,16 +25,23 @@ These numbers are starting points; adjust to real traffic. Limits must live wher
 - Verify the provider's signature over the **raw** request body, before parsing JSON. Use the provider's SDK (`stripe.webhooks.constructEvent`, Svix for Clerk and Resend).
 - Reject old events: the SDKs check the timestamp (Stripe's default tolerance is 5 minutes).
 - Process each event once: store the event id with a **unique constraint** and insert it first. A "check, then insert" in two steps lets two parallel deliveries both pass.
+- Save the event id and the event's database changes in **one transaction**. If handling fails, the id is rolled back too, the route answers with a 5xx, and the provider sends the event again.
+- Look for a `catch` that answers `200` to every error: when the database is down, the event is lost and the customer paid for nothing.
 
 ```ts
+// Throws on a bad signature: answer 400
 const event = stripe.webhooks.constructEvent(rawBody, signature, process.env.STRIPE_WEBHOOK_SECRET!);
-try {
-  await db.webhookEvent.create({ data: { id: event.id } }); // unique primary key
-} catch {
-  return new Response("Already processed", { status: 200 });
-}
-// handle the event
+
+await db.$transaction(async (tx) => {
+  // id is the primary key. In SQL: INSERT ... ON CONFLICT DO NOTHING
+  const { count } = await tx.webhookEvent.createMany({ data: [{ id: event.id }], skipDuplicates: true });
+  if (count === 0) return; // already processed
+  await handleEvent(event, tx); // database changes only
+});
+return new Response("OK", { status: 200 }); // reached only when nothing failed
 ```
+
+Emails and calls to other services cannot be rolled back: queue them in the same transaction and send them after it commits.
 
 ## OP4 Dependencies and supply chain
 

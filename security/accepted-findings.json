@@ -78,5 +78,13 @@
       "match": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.",
       "reason": "The bundled script reads the scanned skill folder and writes a copy into the chosen skills directory; that file access is its whole job. No `allowed-tools` field is set because that field differs between agents and could block the install step in some of them."
     }
+  ],
+  "securing-supabase-tables": [
+    {
+      "rule": "EA2",
+      "file": "SKILL.md",
+      "match": "without approval",
+      "reason": "The sentence is a restriction: 'Do not switch keys in a running project without approval.' The scanner matched the phrase, but it makes the agent ask first instead of acting on its own."
+    }
   ]
 }

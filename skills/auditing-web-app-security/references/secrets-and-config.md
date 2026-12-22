@@ -6,12 +6,12 @@ Any variable with a public prefix is copied into the JavaScript bundle as plain 
 
 Search the source and the built output (`dist/`, `build/`, `.next/static/`, `out/`):
 - Public-prefixed variables whose name contains `KEY`, `SECRET`, `TOKEN`, `PASSWORD`, `PRIVATE`, `SERVICE`.
-- Known key shapes: `sk-` and `sk-proj-` (OpenAI), `sk-ant-` (Anthropic), `AIza` (Google), `sk_live_` / `rk_live_` (Stripe secret / restricted), `AKIA` (AWS), `ghp_` / `github_pat_` (GitHub), `xox` (Slack), `-----BEGIN` (private keys), `service_role` (Supabase), `mongodb+srv://`, `postgres://` with a password.
+- Known key shapes: `sk-` and `sk-proj-` (OpenAI), `sk-ant-` (Anthropic), `AIza` (Google), `sk_live_` / `rk_live_` (Stripe secret / restricted), `AKIA` (AWS), `ghp_` / `github_pat_` (GitHub), `xox` (Slack), `-----BEGIN` (private keys), `sb_secret_` and `service_role` (Supabase), `mongodb+srv://`, `postgres://` with a password.
 - Hard-coded strings in API calls from the browser (`Authorization: Bearer ...`).
 
 **Public by design** (not a finding by themselves): Supabase anon/publishable key, Firebase web config, Stripe publishable key (`pk_`), a Google Maps key restricted by HTTP referrer. Their safety depends on the database rules (AC1) and key restrictions.
 
-**Must stay on the server:** service-role keys, database passwords, LLM API keys, email/SMS provider keys, Stripe secret keys, JWT and session signing secrets.
+**Must stay on the server:** Supabase secret and service-role keys, database passwords, LLM API keys, email/SMS provider keys, Stripe secret keys, JWT and session signing secrets.
 
 **Fix:** move the value to a server-only environment variable and call the third party from a server route; the browser calls your route.
 
@@ -29,11 +29,11 @@ A file deleted later is still in history. Check:
 
 ```bash
 git log --all --oneline -- "*.env" "*.env.*" "*credentials*.json" "*serviceAccount*.json" "*.pem" "*.key" "*.p12"
-git log --all -p -S "BEGIN PRIVATE KEY"
-git log --all -p -S "sk_live_"
+git log --all --oneline --name-only -G "BEGIN ([A-Z]+ )*PRIVATE KEY"
+git log --all --oneline --name-only -G "(sk|rk)_live_|sb_secret_|sk-ant-|sk-proj-|AKIA[0-9A-Z]{16}|gh[pousr]_|github_pat_"
 ```
 
-`-S` only finds exact text. If gitleaks or trufflehog is installed, prefer it (check `gitleaks --help` for the subcommand of the installed version). Do not install tools in Phase 1 without asking.
+These list only commits and file names. Do not add `-p` and do not open the commit with `git show`: both print the secret (Rule 3). Add the key shapes of the providers the project uses. If gitleaks or trufflehog is installed, prefer it, and run gitleaks with `--redact` (check `gitleaks --help` for the subcommand of the installed version). Do not install tools in Phase 1 without asking.
 
 `.env.example` files with placeholder values are fine; report only real values.
 
@@ -53,7 +53,7 @@ Common when a site is uploaded by FTP or copied to a server by hand. Check what 
 
 On a live site the user owns, a plain GET is safe to run with their OK: `curl -sI https://example.com/.git/HEAD` and `curl -sI https://example.com/.env` should return 403 or 404.
 
-**Fix:** keep only build output in the web root; block dotfiles in the server config (nginx: `location ~ /\. { deny all; }`); turn off directory listing; do not deploy source maps publicly.
+**Fix:** keep only build output in the web root; block dotfiles in the server config (nginx: `location ~ /\.(?!well-known/) { deny all; }`; `/.well-known/` stays open because certificate renewal with Let's Encrypt uses it); turn off directory listing; do not deploy source maps publicly.
 
 ## SC4 Debug mode and defaults
 

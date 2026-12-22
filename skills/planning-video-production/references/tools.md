@@ -1,7 +1,8 @@
 # Tools
 
-Checked on GitHub on 2026-12-19. Installation always happens with the user's approval and the
-`scanning-skills-before-install` skill; "Distributed as" below only says how a tool is shipped.
+Checked on GitHub on 2026-12-19. Installation always happens with the user's approval, in the way
+step 4 of `SKILL.md` gives for that kind of tool (skill, program or plugin); "Distributed as" below
+only says how a tool is shipped.
 
 Install skills **per project** (`<project>/.claude/skills/`), not globally, so they do not load
 in projects that have nothing to do with video. Add MCP servers only to that project's
@@ -26,7 +27,7 @@ The engine is chosen together with the user. Use the pros and cons below in the 
   without a licence (ask the user first).
 - Needs: Node.js, npm. Downloads its own Chrome on the first render.
 - Licence: free for individuals and for-profit companies with up to 3 employees, commercial
-  use included.
+  use included. The agent skills repo has no licence file of its own; see `licensing.md`.
 
 ### HyperFrames
 - Source: heygen-com/hyperframes (Apache-2.0)

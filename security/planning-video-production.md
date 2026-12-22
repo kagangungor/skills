@@ -5,18 +5,18 @@
 | Result | **SAFE** |
 | Risk score | 12 / 100 (LOW) |
 | Scanner | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.13.7, static analysis (`--no-llm`) |
-| Scanned on | 2026-12-19 |
+| Scanned on | 2026-12-22 |
 | Coverage | 5 / 5 files (100.0%) |
 | Executable scripts | yes |
-| Content SHA-256 | `1e944fbd923efbe360c08fc65355f21138c37efbff2d46c61bd094f4578f96d3` |
+| Content SHA-256 | `2d4855341662e14740ed1482a2573e258b5066301d69a15a8b013380258017a9` |
 
 ## Findings
 
 | Severity | Category | Location | Finding | Accepted |
 |---|---|---|---|---|
-| MEDIUM | MCP Rug Pull: MCP server referenced without pinned version: 'npx skills'. | `SKILL.md:71` | npx skills | yes, see below |
-| MEDIUM | MCP Rug Pull: MCP server referenced without pinned version: 'npx skills'. | `references/tools.md:40` | npx skills | yes, see below |
-| MEDIUM | MCP Rug Pull: MCP server referenced without pinned version: 'npx skills'. | `references/tools.md:117` | npx skills | yes, see below |
+| MEDIUM | MCP Rug Pull: MCP server referenced without pinned version: 'npx skills'. | `SKILL.md:81` | npx skills | yes, see below |
+| MEDIUM | MCP Rug Pull: MCP server referenced without pinned version: 'npx skills'. | `references/tools.md:41` | npx skills | yes, see below |
+| MEDIUM | MCP Rug Pull: MCP server referenced without pinned version: 'npx skills'. | `references/tools.md:118` | npx skills | yes, see below |
 
 ## Why these findings are accepted
 

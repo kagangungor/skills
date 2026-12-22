@@ -1,0 +1,2 @@
+# Same line endings on every computer, so the SHA-256 in security/ reports matches after a clone
+* text=auto eol=lf

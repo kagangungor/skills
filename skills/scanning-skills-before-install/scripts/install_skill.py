@@ -23,8 +23,10 @@ Exit codes: 0 installed (or dry run), 1 refused or failed, 2 bad arguments.
 
 import argparse
 import hashlib
+import os
 import re
 import shutil
+import stat
 import sys
 import time
 from pathlib import Path
@@ -57,6 +59,14 @@ def read_skill_name(skill_md):
     return None
 
 
+def is_link(path):
+    """True for a symlink or a Windows junction, on every supported Python version."""
+    info = os.lstat(path)
+    # Path.is_junction() exists only in Python 3.12+; the reparse tag works from 3.8.
+    is_junction = getattr(info, "st_reparse_tag", 0) == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", -1)
+    return stat.S_ISLNK(info.st_mode) or is_junction
+
+
 def skill_files(source):
     """All files to copy, as paths relative to source. Refuses links."""
     files = []
@@ -64,7 +74,7 @@ def skill_files(source):
         rel = path.relative_to(source)
         if rel.parts and rel.parts[0] in SKIP_DIRS:
             continue
-        if path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction()):
+        if is_link(path):
             fail(f"'{rel.as_posix()}' is a link. A link can point outside the skill, so it was not scanned.")
         if path.is_file():
             files.append(rel)

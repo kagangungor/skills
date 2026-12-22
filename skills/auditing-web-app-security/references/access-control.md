@@ -6,7 +6,7 @@ Broken access control is the first item of the OWASP Top 10:2025. Every check th
 
 When the browser talks to the database directly (Supabase, Firebase), the rules are the only protection.
 
-- **Supabase / Postgres:** every table in an exposed schema has RLS enabled and policies limited to the owner. Look for tables without `enable row level security`, policies with `using (true)` on private data, and `service_role` used in client code. For details, use the `securing-supabase-tables` skill if it is installed.
+- **Supabase / Postgres:** every table in an exposed schema has RLS enabled and policies limited to the owner. Look for tables without `enable row level security`, policies with `using (true)` on private data, and a secret key (`sb_secret_...` or `service_role`) used in client code. For details, use the `securing-supabase-tables` skill if it is installed.
 - **Firestore / Firebase Storage / Realtime Database:** look for `allow read, write: if true;`, rules that only check `request.auth != null` (any logged-in user can read everyone's data), and test-mode rules with an expiry date.
 
 ```js
