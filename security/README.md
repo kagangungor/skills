@@ -8,7 +8,7 @@ A clean scan is not a guarantee. Read a skill and run your own checks before you
 
 | Skill | Result | Risk score | Findings | Accepted with reason | Publishing rule |
 |---|---|---|---|---|---|
-| [auditing-web-app-security](auditing-web-app-security.md) | DO_NOT_INSTALL | 77 | 6 | 6 | passes |
+| [auditing-web-app-security](auditing-web-app-security.md) | DO_NOT_INSTALL | 81 | 7 | 7 | passes |
 | [building-accessible-ui](building-accessible-ui.md) | SAFE | 0 | 0 | 0 | passes |
 | [design-references](design-references.md) | SAFE | 12 | 4 | 4 | passes |
 | [finding-skills](finding-skills.md) | SAFE | 0 | 0 | 0 | passes |

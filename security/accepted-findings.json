@@ -35,6 +35,12 @@
       "file": "references/secrets-and-config.md",
       "match": "without asking",
       "reason": "The sentence is a restriction: 'Do not install tools in Phase 1 without asking.' The scanner matched the phrase, but it limits the agent instead of giving it autonomy."
+    },
+    {
+      "rule": "PE1",
+      "file": "references/abuse-and-operations.md",
+      "match": "permissions:*",
+      "reason": "The scanner read the bold label `**Token permissions:**` as a wildcard permission. The line is a checklist item that tells the user to narrow the permissions of their CI/CD token. The skill itself requests no permissions."
     }
   ],
   "design-references": [

@@ -1,6 +1,6 @@
-# Auth and sessions (AU1-AU6)
+# Auth and sessions (AU1-AU8)
 
-If the project uses a managed auth provider (Supabase Auth, Firebase Auth, Clerk, Auth0, Auth.js with a provider), AU1 and AU2 are mostly handled by the provider: check its settings instead and mark the code items N/A. Writing custom password auth is itself worth a note: a managed provider removes a whole class of mistakes.
+If the project uses a managed auth provider (Supabase Auth, Firebase Auth, Clerk, Auth0, Auth.js with a provider), AU1, AU2 and most of AU7 and AU8 are handled by the provider: check its settings instead (allowed redirect URLs, code lifetime) and mark the code items N/A. Writing custom password auth is itself worth a note: a managed provider removes a whole class of mistakes.
 
 ## AU1 Password storage
 
@@ -48,12 +48,47 @@ Not affected: APIs authenticated only by an `Authorization` header that the brow
 
 ## AU5 Login, signup and reset flows
 
-- **Enumeration:** login, signup and password reset return the same message and similar timing whether the account exists or not ("If this email is registered, we sent a link").
+- **Enumeration:** login, signup and password reset must not reveal whether an account exists. Compare the two cases: same message ("If this email is registered, we sent a link"), same status code, similar response time. See the example below.
 - **Reset tokens:** random, single use, short expiry (for example 15-60 minutes), stored hashed, invalidated after a password change. The reset link uses a fixed base URL, not the request's `Host` header.
 - **Email verification** before the account can act on other people's data or trigger emails.
 - **Brute force:** rate limits per account and per IP on login, reset and OTP (OP1). Prefer slowing down over hard lockout, which lets an attacker lock users out.
 - **Changing email or password** asks for the current password or a fresh login.
 
+Login usually leaks through timing: when the account does not exist, the code returns early and skips the slow password hash. **Fix:** do the same work in both cases.
+
+```ts
+const user = await findUserByEmail(email);
+// DUMMY_HASH: a real hash, created once with the same algorithm and settings
+const ok = await argon2.verify(user?.passwordHash ?? DUMMY_HASH, password);
+if (!user || !ok) return invalidLogin(); // one message, one status code
+```
+
+For password reset, answer first and send the email from a queue, so sending does not slow down only the real accounts. For signup, show "Check your email" in both cases and write to the existing owner instead. Some products choose to say "already registered" on signup because it is clearer; then a rate limit and a CAPTCHA on that form are the minimum, and the report says it is a known trade-off.
+
 ## AU6 MFA
 
 Admin accounts and accounts with access to money or many users' data should have MFA. Hosting, domain, database and email provider accounts too - these are outside the code, so list them as a **Not sure** item for the user to confirm.
+
+## AU7 Sign in with Google and other providers (OAuth / OpenID Connect)
+
+Sources: OWASP OAuth 2.0 Cheat Sheet, RFC 9700, Google's OpenID Connect documentation. A maintained library or managed provider does most of this; check hand-written flows closely.
+
+- **Redirect URLs** registered at the provider are exact addresses, with no wildcards and no leftover test domains. Only `localhost` may use `http`. An open redirect on your own site (IN5) can leak the login code.
+- **Authorization code flow with PKCE** (`S256`). `response_type=token` (the implicit flow) is deprecated: report it.
+- **`state` or `nonce`** is random, tied to the browser that started the login, used once and compared on return. Without it, or PKCE, an attacker can log a victim into the attacker's account.
+- **ID token** checked on the server: signature, `iss`, `aud` (your client id) and `exp`. Never trust an email or user id that the browser posts after the login.
+- **Users are matched by the provider's `sub`**, not by email, which can change.
+- **Linking to an existing account by email** only when the provider marks the email as verified **and** the existing account has verified it too. Otherwise someone can register the victim's address first and share the account later. When in doubt, ask for a login to the existing account before linking.
+- **Scopes:** only what the app uses. The client secret and refresh tokens stay on the server (SC1).
+
+## AU8 One-time codes (SMS, email, authenticator app)
+
+Source: OWASP Multifactor Authentication Cheat Sheet. A 6-digit code has only a million values, so the limits around it are the protection.
+
+- Generated with a cryptographic random generator, not `Math.random()`.
+- Short lifetime, for example 5-10 minutes, checked on the server.
+- Works once: deleted on success. A resend creates a new code and cancels the old one.
+- A strict limit on wrong attempts per code and per account, for example 5, after which the code is void. A limit only per IP is easy to get around.
+- Tied to the account and the action it was sent for: a code for login does not confirm a payment.
+- Never in the API response, the logs or the URL. Look for a debug field or a fixed test code such as `000000` that still works in production.
+- Authenticator apps (TOTP): the seed is stored encrypted, and a code that was already accepted is refused the second time.

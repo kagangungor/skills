@@ -6,6 +6,7 @@ Applies when the app sends user content to an LLM or lets an LLM act. Based on t
 
 Any text the model reads (user messages, web pages, uploaded files, emails, database rows) can contain instructions. Prompts cannot fully prevent this, so the defense is limiting what the model can do.
 
+- Trusted instructions and untrusted text stay apart: user text, files and web pages go in a separate message or a clearly marked data block, never pasted into the system prompt. This lowers the risk but stops nothing by itself, so the points below still have to hold.
 - The model's tools act with the **current user's** permissions, checked on the server, never with an admin or service-role key.
 - Actions that send, pay, delete or publish need the user's confirmation outside the model.
 - The model cannot reach internal URLs or other users' data through a tool (see AC2, AC5).

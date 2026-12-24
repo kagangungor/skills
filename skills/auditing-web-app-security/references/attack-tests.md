@@ -23,6 +23,13 @@ These tests send requests the way an attacker would, to confirm that holes are r
 | T8 | Bad input | Very long strings, wrong types, `null`, nested objects where a string is expected, a body over the size limit | `400` or `413`; no stack trace; server keeps running |
 | T9 | Rate limits | Repeat login with a wrong password past the limit | `429` with `Retry-After` |
 | T10 | Uploads | A `.php`/`.html`/`.svg` file renamed to `.jpg`; a file name with `../` | Rejected or stored under a random name, never executed |
+| T11 | Does this account exist? | Log in, sign up and reset with a registered and an unregistered test address; compare the text, the status code and the time over about 10 tries each | No difference that tells them apart |
+| T12 | Impossible order | Order with quantity `-1`, `0` and a huge number; apply the same coupon twice | `400`; the total never drops below what the rules allow |
+| T13 | Skip the payment | Create an order, then open the success page or call the "complete" route without paying; reuse one test payment for a second order | Order stays unpaid |
+| T14 | Skip or repeat a step | Call the last step of a flow first, then call it twice | Rejected; the effect happens once |
+| T15 | One-time codes | Use a code twice, after it expires, after a resend, and after too many wrong tries | Rejected every time |
+
+For payments, use only the provider's test mode and its published test cards.
 
 Skip tests that do not apply and say why.
 

@@ -1,6 +1,6 @@
 ---
 name: auditing-web-app-security
-description: Audits a website, web app or API for security problems - leaked keys, broken access control, weak auth and sessions, CSRF, injection and XSS, missing headers, abuse and cost limits, exposed files on the server - and reports each finding with file:line evidence; changes code only for findings the user approves. Use when the user asks for a security review, audit, pentest or hardening of a web project, before deploying or launching one, or asks whether it is safe to go live.
+description: Audits a website, web app or API for security problems - leaked keys, broken access control, weak auth and sessions, CSRF, injection and XSS, price and payment tampering, missing headers, abuse and cost limits, unsafe CI/CD pipelines, exposed files on the server - and reports each finding with file:line evidence; changes code only for findings the user approves. Use when the user asks for a security review, audit, pentest or hardening of a web project, before deploying or launching one, or asks whether it is safe to go live.
 compatibility: Works on any web stack. Uses git and the project's package manager when present. Optional - gitleaks or trufflehog for git history, curl for checks against a local or staging URL.
 ---
 
@@ -21,7 +21,7 @@ The checklist follows the OWASP Top 10:2025 and the OWASP Cheat Sheets. Details,
 
 ## Phase 1: Audit and report
 
-1. **Map the project.** Stack and framework, where it is hosted, what it has: login, database, file uploads, payments, webhooks, email/SMS, AI features, admin pages. This decides which checklist items apply.
+1. **Map the project.** Stack and framework, where it is hosted, what it has: login (own or through Google and others), database, file uploads, payments, coupons or credits, webhooks, email/SMS, AI features, admin pages, CI/CD workflows. This decides which checklist items apply.
 2. **Walk the checklist** below, area by area, using the matching reference file.
 3. **Write the report** in the format below. Order findings by risk, Critical first.
 
@@ -42,10 +42,11 @@ The checklist follows the OWASP Top 10:2025 and the OWASP Cheat Sheets. Details,
 |---|---|---|
 | Secrets and config | SC1 secrets in client code · SC2 secrets in git history · SC3 files exposed on the server (`.git/`, `.env`, backups, source maps) · SC4 debug mode and default settings in production | `references/secrets-and-config.md` |
 | Access control | AC1 database rules (RLS, Firestore rules) · AC2 checks only in the UI / IDOR · AC3 admin and internal routes · AC4 mass assignment (role, price, owner sent by the client) · AC5 SSRF | `references/access-control.md` |
-| Auth and sessions | AU1 password storage · AU2 password rules · AU3 session cookies and tokens · AU4 CSRF · AU5 login, signup and reset flows (enumeration, reset tokens, email verification) · AU6 MFA for admins | `references/auth-and-sessions.md` |
+| Auth and sessions | AU1 password storage · AU2 password rules · AU3 session cookies and tokens · AU4 CSRF · AU5 login, signup and reset flows (enumeration, reset tokens, email verification) · AU6 MFA for admins · AU7 sign in with Google and others (OAuth) · AU8 one-time codes | `references/auth-and-sessions.md` |
 | Input and output | IN1 server-side validation · IN2 SQL/NoSQL/command injection · IN3 XSS · IN4 file uploads · IN5 open redirects · IN6 error messages and failing closed | `references/input-and-output.md` |
+| Business logic and payments | BL1 amounts and quantities · BL2 payment confirmation · BL3 one-time and limited things (coupons, stock, balances) · BL4 order of steps · BL5 giveaways and abuse | `references/business-logic.md` |
 | Transport and headers | HD1 HTTPS and HSTS · HD2 CSP · HD3 other security headers · HD4 CORS | `references/headers-and-cors.md` |
-| Abuse, cost and operations | OP1 rate limits · OP2 cost caps and budget alerts · OP3 webhooks · OP4 dependencies and supply chain · OP5 logging and alerts · OP6 backups and restore · OP7 account and data deletion | `references/abuse-and-operations.md` |
+| Abuse, cost and operations | OP1 rate limits · OP2 cost caps and budget alerts · OP3 webhooks · OP4 dependencies and supply chain · OP5 logging and alerts · OP6 backups and restore · OP7 account and data deletion · OP8 CI/CD pipelines · OP9 email from the domain (SPF, DKIM, DMARC) | `references/abuse-and-operations.md` |
 | AI features | AI1 prompt injection and tool permissions · AI2 model output handling · AI3 secrets in prompts · AI4 unbounded cost | `references/ai-features.md` |
 
 ## Report format
@@ -73,13 +74,14 @@ End the report with a summary:
 - Critical: 1 · High: 2 · Medium: 3 · Low: 1
 - Clean: SC1, SC2, AC1, ... (one line of evidence each)
 - Not sure: OP6 Backups - not visible in the code; check the database host's backup settings.
-- N/A: AU1-AU6 - static site with no login.
+- N/A: AU1-AU8 - static site with no login.
 ```
 
 ## Common mistakes
 
 - Calling a public key a leak. The Supabase anon/publishable key, the Firebase web config and a referrer-restricted Maps key are meant to be public; they are safe only if the database rules are right, so check AC1 instead.
 - Trusting `NODE_ENV` or a hidden button as protection. Only server-side checks count.
+- Stopping at "the input is validated". A quantity of `-1` is a valid number; check the business rule too (BL1).
 - Treating SameSite cookies as complete CSRF protection. They are one layer; see AU4.
 - Adding `'unsafe-inline'` to `script-src` to make a CSP work. It removes most of the protection against XSS.
 - Reporting "no rate limit" without saying what an attacker gains (password guessing, an SMS bill, AI costs).
