@@ -5,7 +5,7 @@
 | Result | **DO_NOT_INSTALL** |
 | Risk score | 77 / 100 (HIGH) |
 | Scanner | [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) v2.14.0, static analysis (`--no-llm`) |
-| Scanned on | 2026-12-22 |
+| Scanned on | 2026-12-24 |
 | Coverage | 9 / 9 files (100.0%) |
 | Executable scripts | no |
 | Content SHA-256 | `671ca8bc7236c55bcf803e5ef47d62e541e9ce13e2874b88a0f6932f6e7e4380` |

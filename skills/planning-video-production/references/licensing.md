@@ -21,6 +21,7 @@ The videos are used commercially. Checked on 2026-12-19.
 - **Remotion's agent skills (remotion-dev/skills):** the repo has no licence file. It is a copy of
   `packages/skills` in the main Remotion repo, so treat it as under the Remotion licence: tell the
   user before installing it, use it as it is, and do not copy or republish its files.
+- **remocn:** its own code is MIT, but it runs on Remotion, so Remotion's company-size limit applies.
 - **Lemo Opuscar:** films made with it are free to use. The style Markdown files are
   non-commercial. Some narration and third-party assets in its demo films keep their own licences.
 - **Clawd character:** belongs to Anthropic; never used in any video.

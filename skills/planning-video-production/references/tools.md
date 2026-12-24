@@ -1,8 +1,10 @@
 # Tools
 
-Checked on GitHub on 2026-12-19. Installation always happens with the user's approval, in the way
+Checked on GitHub on 2026-12-19 (Remotion's agent skills, remocn, ffmpeg-skill and C++ 3D
+Styles on 2026-12-24).
+Installation always happens with the user's approval, in the way
 step 4 of `SKILL.md` gives for that kind of tool (skill, program or plugin); "Distributed as" below
-only says how a tool is shipped.
+only says how a tool is shipped. Links to all repositories are in `sources.md`.
 
 Install skills **per project** (`<project>/.claude/skills/`), not globally, so they do not load
 in projects that have nothing to do with video. Add MCP servers only to that project's
@@ -29,6 +31,19 @@ The engine is chosen together with the user. Use the pros and cons below in the 
 - Licence: free for individuals and for-profit companies with up to 3 employees, commercial
   use included. The agent skills repo has no licence file of its own; see `licensing.md`.
 
+### Remotion's agent skills
+- Source: remotion-dev/skills (no licence file; see `licensing.md`)
+- What it does: teaches the agent to write Remotion correctly. `remotion-best-practices` is the
+  router; load it first and it opens the part the task needs: `remotion-create` (new project),
+  `remotion-markup` (animation, effects), `remotion-captions`, `remotion-maps`,
+  `remotion-elements` (ready components), `remotion-multimedia`, `remotion-interactivity`
+  (editable in Studio), `remotion-render`, `remotion-studio`, `remotion-docs`, `remotion-saas`,
+  `remotion-license`, `remotion-upgrade`.
+- Use: in every video whose approved engine is Remotion.
+- Don't use: when the engine is HyperFrames or the job is only an edit of existing footage.
+- Note: the router's folder already contains the other parts, so installing
+  `remotion-best-practices` alone is enough.
+
 ### HyperFrames
 - Source: heygen-com/hyperframes (Apache-2.0)
 - What it does: turns an HTML/CSS/JS scene into an MP4 video. Can also edit your own footage.
@@ -51,6 +66,24 @@ The engine is chosen together with the user. Use the pros and cons below in the 
   (tutorials, stories, character animation).
 - Needs: Node.js, npm, ffmpeg/ffprobe.
 
+### remocn
+- Source: Remocn/remocn (MIT; the Remotion licence also applies)
+- What it does: about 800 ready Remotion components (text animations, transitions, number
+  counters, app screens, device frames, logo stings, captions, backgrounds). The code is copied
+  into the project and can be edited.
+- Its skills: `remocn` (picks and combines components; load it first), `video` (a whole video from
+  a short brief, storyboard first), `add` (one component), `setup` (prepares the project),
+  `changelog` (a release video from git history).
+- Use: when the engine is Remotion and the video needs ready parts: feature announcement,
+  changelog, open-source or CLI showcase, testimonials, year in review, pricing, logo intro.
+- Don't use: when the engine is HyperFrames; when the project has its own visual language and the
+  component cannot be restyled to match it (unchanged components look like a template).
+- ShotCraft or remocn: both can make a product promo. Propose the one that fits: ShotCraft for
+  shot-by-shot promo direction, remocn for ready components and the video types listed above.
+- Needs: Node.js, npm, internet access (the catalogue is read from remocn.dev). `setup` edits
+  `components.json`, `tsconfig.json` and `remotion.config.ts`; show the user the list first.
+- Note: Remocn Studio (its desktop app) does not run on Windows; preview in Remotion Studio.
+
 ### Lemo Opuscar
 - Source: lemomo-ai/lemo-opuscar
 - What it does: 99 ready film styles; name a style and the video is made in it, in code.
@@ -63,13 +96,49 @@ The engine is chosen together with the user. Use the pros and cons below in the 
   (Markdown) are non-commercial: do not copy and redistribute them.
 - Distributed as: a Claude Code plugin.
 
+### C++ 3D Styles
+- Source: petergpt/cpp-3d-styles (MIT)
+- What it does: 630 ready 3D film styles, each with a recipe and its C++ code. The agent suggests up
+  to three, adapts the chosen one to the user's scene and draws it frame by frame. No video model.
+- Use: when the style plan has a short, cinematic 3D scene (a street at night, water, light,
+  materials). The result goes into the main engine as a clip.
+- Don't use: for UI demos, text-heavy or 2D videos; for a product model the user must be able to
+  edit in a 3D program (use Blender MCP); for 3D that runs on a web page (use open-3d-skills).
+- Limits: the ready examples are silent, 6 seconds, 1024x576 and horizontal, and their render
+  command only accepts 16:9. A vertical or longer shot needs its own C++ code; tell the user this
+  is extra work.
+- **Windows:** as of 2026-12-24 the original corrupts every rendered frame on Windows (open issue 5
+  in its repo). Check whether that issue is closed before proposing it. If it is still open, tell
+  the user. A community runner exists (kundan121/cpp-3d-styles-windows, MIT), but it is very new
+  and only its author has tested it.
+- Review: its final review step asks for a GPT model with a video plugin. In other agents, check
+  frames yourself, say that this review was not done, and ask the user to watch the clip.
+- Needs: Python 3.9+, ffmpeg with `ffprobe`, Bash and `clang++` with C++20 (Visual Studio's own
+  compiler is not enough). `check-tools.ps1` does not check `clang++`; run `clang++ --version`.
+- Licence: do not use its "Sora in C++" and "Parkour" films as material; they recreate OpenAI's and
+  Apple's footage.
+- Distributed as: a skill folder (`skills/code-to-video-cpp`, about 33 MB).
+
 ## Editing existing footage
 
 ### ffmpeg
+- Source: FFmpeg/FFmpeg (mirror of the official code; LGPL, some builds GPL)
 - Use: cutting, joining, resizing, converting, burning in subtitles, adjusting loudness and
   exporting per platform for existing video or audio files; final checks on any engine's output.
 - Don't use: to create animation from scratch (that is the engine's job).
-- Note: if the project has `ffmpeg-skill`, use its scripts.
+- Note: if the project has `ffmpeg-skill`, use its scripts instead of writing ffmpeg commands.
+
+### ffmpeg-skill
+- Source: kajisho5/ffmpeg-skill (MIT)
+- What it does: 41 ready scripts on top of ffmpeg: cut, join, reframe to vertical, speed, captions,
+  overlays, removing silences and filler words, audio sync, loudness, HDR to SDR, export per
+  platform. Each script checks the file it wrote.
+- Use: when the job is editing footage or audio, or when an engine's output needs platform export
+  and checks (size, length, loudness).
+- Don't use: for one simple conversion in a project that does not have it (plain ffmpeg is
+  enough); to create animation; to decide which part of the footage is good (the user decides).
+- Needs: ffmpeg 6.1+, Python 3.10+. Automatic captions in a language other than English also need
+  a Whisper engine; otherwise the user supplies the text.
 
 ## Style-specific tools
 
@@ -127,7 +196,14 @@ These tools are proposed **only** if the approved style plan has a 3D scene (who
 
 ## Sound
 
-Details of the sound tools are in `sound.md`.
+Details of the sound tools are in `sound.md`. Their sources:
+
+- earshot: Leonxlnx/earshot (MIT)
+- librosa: librosa/librosa (ISC)
+- Openverse: WordPress/openverse (a search service, nothing to install)
+- Freesound: MTG/freesound (a sound library site, nothing to install)
+
+The licence of a sound is separate from the licence of the tool that finds it; check it per sound.
 
 ## Not used
 
@@ -137,4 +213,4 @@ Details of the sound tools are in `sound.md`.
 | lemo-wake (lemomo-ai/lemo-wake) | The code and the videos made with it are non-commercial (CC BY-NC 4.0). |
 | Collage B-Roll (pyang5166/gbro-collage-broll) | Needs a paid Gemini API key; on hold. |
 | sfxwright (m4bwav/sfxwright) | Very new and little used; on hold. |
-| ui-redline-walkthrough | Very narrow use; on hold. |
+| ui-redline-walkthrough (rjmahesh/ui-redline-walkthrough) | Very narrow use; on hold. |

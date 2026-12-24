@@ -55,7 +55,8 @@ Write the user a short proposal with:
 4. **Missing installs:** which proposed tools are not installed (see step 4).
 
 Do not start production until the user approves. If a new tool becomes necessary during the
-work, ask first again.
+work, ask first again. Some skills start building as soon as they get a brief (for example
+remocn's `video` and Remotion's `remotion-create`); load them only after this approval.
 
 The approved style plan is the rule for this video; every later step follows it.
 
@@ -69,12 +70,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <skill-folder>/scripts/check
 the script. On macOS or Linux, check each tool with `<tool> --version` instead.
 
 If a tool is missing, **do not install it yourself.** Tell the user which tool is missing,
-why it is needed and its source from `references/tools.md`. Every installation needs the user's
+why it is needed and its repository link from `references/sources.md`. Every installation needs the user's
 approval, and how it is done depends on what the tool is:
 
 | Kind | Examples | How |
 |---|---|---|
-| Skill (a folder with `SKILL.md`) | open-3d-skills, Remotion's agent skills | The `scanning-skills-before-install` skill, into the project: `--dest <project>/.claude/skills` |
+| Skill (a folder with `SKILL.md`) | open-3d-skills, Remotion's agent skills, remocn, ffmpeg-skill, C++ 3D Styles | The `scanning-skills-before-install` skill, into the project: `--dest <project>/.claude/skills` |
 | Program or package | ffmpeg, Blender, uv, Remotion, Manim, librosa | That skill does not cover these. Use the official site or package manager only, check the exact package name, and show the user the command before running it |
 | Plugin or MCP server | pixelfx, Lemo Opuscar, Blender MCP | It can also bring hooks, commands and servers, which a skill scan does not fully cover. Scan the skill folders inside it, read its hooks, scripts and MCP settings, tell the user what they do, and let the user install it |
 
@@ -86,9 +87,9 @@ The "use / don't use" limits of every tool are in `references/tools.md`. Summary
 
 | Group | Tools | When |
 |---|---|---|
-| Engine (pick one) | Remotion, HyperFrames | Any video made in code; chosen in step 3 |
-| Editing existing footage | ffmpeg (the project's `ffmpeg-skill` if it has one) | Cutting, joining, converting, subtitles, loudness of existing video or audio files |
-| Ready-made scenes and styles | Video ShotCraft, Lemo Opuscar | Product promos (ShotCraft) or a specific film style the user wants (Lemo Opuscar) |
+| Engine (pick one) | Remotion, HyperFrames | Any video made in code; chosen in step 3. With Remotion, also use its agent skills (start from `remotion-best-practices`) |
+| Editing existing footage | ffmpeg, ffmpeg-skill (use its scripts if the project has it) | Cutting, joining, converting, subtitles, loudness of existing video or audio files |
+| Ready-made scenes and styles | Video ShotCraft, remocn, Lemo Opuscar, C++ 3D Styles | Product promos (ShotCraft), ready Remotion components and short video types such as changelogs and feature announcements (remocn), a specific film style the user wants (Lemo Opuscar), or a short cinematic 3D clip, **only** if the style plan has a 3D scene (C++ 3D Styles) |
 | Style-specific tools | pixelfx, ClaudeAnimationBase, rossark-motion-skill, Manim | **Only** if the style plan has that style (whole video or a section) |
 | 3D | open-3d-skills, Blender MCP | **Only** if the style plan has a 3D scene |
 | Sound | earshot, Openverse/Freesound, librosa | Sound effects, real recordings, cutting to music (`references/sound.md`) |
